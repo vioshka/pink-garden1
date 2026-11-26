@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8e9e7">
+  <title>Pink Garden ♡</title>
+  <style>
+    :root {
+      --pink: #e9aeb8;
+      --pink-dark: #c9798b;
+      --cream: #fffaf5;
+      --beige: #eadbce;
+      --brown: #806b63;
+      --text: #6f5a55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background: radial-gradient(circle at top left, #fff8f1 0, transparent 38%),
+                  linear-gradient(145deg, #f8e9e7, #f5e8dc 55%, #f9eeee);
+      display: flex; justify-content: center; padding: 22px 14px 36px;
+    }
+    .app { width: min(100%, 520px); text-align: center; }
+    .topline { display:flex; justify-content:space-between; align-items:center; margin: 4px 5px 22px; }
+    .brand { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color:#aa8990; }
+    .pill { border:1px solid #ead4d2; background:#fff9f5b8; border-radius:30px; padding:8px 13px; font-size:12px; }
+    h1 { margin: 8px 0 5px; font-family: Georgia, serif; font-weight: normal; font-size: clamp(36px, 10vw, 52px); color:#b97887; }
+    .subtitle { margin:0 0 22px; color:#a68d83; font-size:14px; }
+    .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin: 0 0 18px; }
+    .stat { background:#fffaf5c9; border:1px solid #f0dfd8; border-radius:18px; padding:12px 8px; box-shadow:0 5px 18px #b78f8010; }
+    .stat small { display:block; font-size:11px; letter-spacing:1px; color:#ae9690; text-transform:uppercase; }
+    .stat strong { display:block; font-size:21px; font-weight:600; margin-top:4px; color:#9d6d77; }
+    .garden-card { position:relative; overflow:hidden; background:linear-gradient(180deg,#fffaf5,#f7e8e1); border:1px solid #efdbd5; border-radius:28px; padding:24px 16px 20px; box-shadow:0 16px 38px #a77c7017; }
+    .garden-card:before,.garden-card:after { content:"✿"; position:absolute; color:#e7c4c2; opacity:.5; font-size:42px; }
+    .garden-card:before { top:10px; left:15px; transform:rotate(-18deg); }
+    .garden-card:after { bottom:7px; right:17px; transform:rotate(15deg); }
+    .plant-area { min-height:230px; display:flex; align-items:center; justify-content:center; position:relative; }
+    #flower { border:0; background:transparent; cursor:pointer; font-size:clamp(112px, 34vw, 165px); line-height:1; filter:drop-shadow(0 10px 7px #b58c8424); transition:transform .12s ease; user-select:none; -webkit-tap-highlight-color:transparent; }
+    #flower:active { transform:scale(.88) rotate(-5deg); }
+    .tap-hint { font-size:13px; color:#aa8d86; margin:2px 0 18px; }
+    .progress-wrap { background:#f0dfd9; height:9px; border-radius:20px; overflow:hidden; margin:0 4px 8px; }
+    #progress { height:100%; width:0%; background:linear-gradient(90deg,#e7aab6,#d88e9e); border-radius:20px; transition:width .25s; }
+    .progress-label { display:flex; justify-content:space-between; font-size:11px; color:#ad9690; margin:0 4px 18px; }
+    .button-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    button.action { border:1px solid #e8cfd0; background:#fff9f5; color:#a87580; border-radius:15px; padding:12px 8px; font:inherit; font-size:13px; cursor:pointer; }
+    button.action.primary { background:#e8b3bd; color:white; border-color:#e8b3bd; }
+    button.action:disabled { opacity:.45; cursor:not-allowed; }
+    .section { margin-top:17px; background:#fffaf5b8; border:1px solid #efdfd8; border-radius:22px; padding:17px 15px; text-align:left; }
+    .section h2 { font:normal 20px Georgia,serif; color:#a87580; margin:0 0 12px; }
+    .shop-item { display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #f1e4df; }
+    .shop-item:first-of-type { border-top:0; }
+    .shop-icon { font-size:27px; width:38px; text-align:center; }
+    .shop-info { flex:1; }
+    .shop-info b { display:block; font-size:13px; font-weight:600; }
+    .shop-info small { color:#ad9690; font-size:11px; }
+    .shop-item button { border:0; border-radius:12px; padding:9px 11px; background:#e8b3bd; color:white; font:inherit; font-size:12px; }
+    .shop-item button:disabled { background:#e8ddd7; color:#a9968e; }
+    .collection { display:flex; flex-wrap:wrap; gap:9px; }
+    .badge-flower { background:#fff6f2; border:1px solid #efdcd7; border-radius:14px; padding:9px 11px; font-size:13px; }
+    .footer { margin:20px 0 0; color:#b39b94; font-size:11px; letter-spacing:1px; }
+    .toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px); opacity:0; pointer-events:none; background:#9f7880; color:white; padding:11px 17px; border-radius:30px; font-size:13px; transition:.25s; box-shadow:0 8px 24px #79565a33; white-space:nowrap; }
+    .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+    @media (max-width:360px) { .garden-card{padding:20px 12px}.plant-area{min-height:200px}.shop-info b{font-size:12px} }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="topline">
+      <span class="brand">✿ a little cozy game</span>
+      <span class="pill">pink garden ♡</span>
+    </div>
+
+    <h1>Pink Garden</h1>
+    <p class="subtitle">Выращивай свой маленький цветочный мир</p>
+
+    <div class="stats">
+      <div class="stat"><small>лепестки</small><strong id="petals">0</strong></div>
+      <div class="stat"><small>цветочки</small><strong id="flowers">0</strong></div>
+    </div>
+
+    <section class="garden-card">
+      <div class="plant-area">
+        <button id="flower" aria-label="Нажми, чтобы собрать лепестки">🌱</button>
+      </div>
+      <p class="tap-hint">Нажимай на росточек, чтобы собирать лепестки ♡</p>
+      <div class="progress-wrap"><div id="progress"></div></div>
+      <div class="progress-label"><span>До следующего цветочка</span><span id="progressText">0 / 10</span></div>
+      <div class="button-row">
+        <button class="action primary" id="waterBtn">💧 Полить сад</button>
+        <button class="action" id="bonusBtn">🎀 Бонус дня</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Маленькая лавочка</h2>
+      <div class="shop-item">
+        <span class="shop-icon">🌷</span>
+        <div class="shop-info"><b>Нежный тюльпан</b><small>Добавляет +1 лепесток за нажатие</small></div>
+        <button id="buyTulip">Купить · 30</button>
+      </div>
+      <div class="shop-item">
+        <span class="shop-icon">🌸</span>
+        <div class="shop-info"><b>Сакура</b><small>Добавляет +3 лепестка за нажатие</small></div>
+        <button id="buySakura">Купить · 90</button>
+      </div>
+      <div class="shop-item">
+        <span class="shop-icon">🪴</span>
+        <div class="shop-info"><b>Уютная теплица</b><small>Добавляет +8 лепестков за нажатие</small></div>
+        <button id="buyGreenhouse">Купить · 220</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Твоя коллекция</h2>
+      <div class="collection" id="collection"><span class="badge-flower">🌱 Первый росточек</span></div>
+    </section>
+
+    <p class="footer">MADE WITH LOVE & PETALS ♡</p>
+  </main>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SAVE_KEY = "pinkGardenSave_v1";
+    const initial = { petals: 0, flowers: 0, power: 1, tulip: false, sakura: false, greenhouse: false, bonusDate: "" };
+    let game = { ...initial };
+    try {
+      const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+      if (saved) game = { ...initial, ...saved };
+    } catch (e) {}
+
+    const $ = id => document.getElementById(id);
+    const today = () => new Date().toLocaleDateString("sv-SE");
+    function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(game)); } catch (e) {} }
+    function toast(message) {
+      $("toast").textContent = message;
+      $("toast").classList.add("show");
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(() => $("toast").classList.remove("show"), 1900);
+    }
+    function render() {
+      $("petals").textContent = game.petals.toLocaleString("ru-RU");
+      $("flowers").textContent = game.flowers.toLocaleString("ru-RU");
+      const remainder = game.petals % 10;
+      $("progress").style.width = (remainder * 10) + "%";
+      $("progressText").textContent = remainder + " / 10";
+      $("flower").textContent = game.flowers >= 20 ? "💐" : game.flowers >= 10 ? "🌻" : game.flowers >= 5 ? "🌷" : game.flowers >= 1 ? "🌸" : "🌱";
+      $("buyTulip").disabled = game.tulip || game.petals < 30;
+      $("buyTulip").textContent = game.tulip ? "Куплено ✓" : "Купить · 30";
+      $("buySakura").disabled = game.sakura || game.petals < 90;
+      $("buySakura").textContent = game.sakura ? "Куплено ✓" : "Купить · 90";
+      $("buyGreenhouse").disabled = game.greenhouse || game.petals < 220;
+      $("buyGreenhouse").textContent = game.greenhouse ? "Куплено ✓" : "Купить · 220";
+      $("bonusBtn").disabled = game.bonusDate === today();
+      $("bonusBtn").textContent = game.bonusDate === today() ? "♡ Уже получен" : "🎀 Бонус дня";
+      const items = [];
+      if (game.flowers === 0) items.push("🌱 Первый росточек");
+      if (game.flowers >= 1) items.push("🌸 Первый цветок");
+      if (game.flowers >= 5) items.push("🌷 Цветочная полянка");
+      if (game.flowers >= 10) items.push("🌻 Солнечный сад");
+      if (game.tulip) items.push("🌷 Тюльпан");
+      if (game.sakura) items.push("🌸 Сакура");
+      if (game.greenhouse) items.push("🪴 Теплица");
+      $("collection").innerHTML = items.map(x => `<span class="badge-flower">${x}</span>`).join("");
+      save();
+    }
+    function addPetals(amount) {
+      const oldFlowers = Math.floor(game.petals / 10);
+      game.petals += amount;
+      const newFlowers = Math.floor(game.petals / 10);
+      if (newFlowers > oldFlowers) {
+        game.flowers += newFlowers - oldFlowers;
+        toast("Ура! В саду вырос новый цветочек 🌸");
+      }
+      render();
+    }
+    $("flower").addEventListener("click", () => addPetals(game.power));
+    $("waterBtn").addEventListener("click", () => {
+      addPetals(5 * game.power);
+      toast("Садик полит! + лепестки 💧");
+    });
+    $("bonusBtn").addEventListener("click", () => {
+      if (game.bonusDate === today()) return;
+      game.bonusDate = today();
+      addPetals(25);
+      toast("Твой ежедневный подарок: +25 🎀");
+    });
+    function buy(key, cost, power, label) {
+      if (game[key] || game.petals < cost) return;
+      game.petals -= cost;
+      game[key] = true;
+      game.power += power;
+      render();
+      toast(label + " теперь в твоём саду ♡");
+    }
+    $("buyTulip").addEventListener("click", () => buy("tulip", 30, 1, "Тюльпан"));
+    $("buySakura").addEventListener("click", () => buy("sakura", 90, 3, "Сакура"));
+    $("buyGreenhouse").addEventListener("click", () => buy("greenhouse", 220, 8, "Теплица"));
+    render();
+  </script>
+</body>
+</html>
